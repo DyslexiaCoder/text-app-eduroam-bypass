@@ -1,3 +1,5 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 mod log;
 mod network;
 mod ui;
@@ -32,10 +34,15 @@ pub enum UiCommand {
 }
 
 fn main() -> eframe::Result<()> {
+    // Tell rustls explicitly to use `ring` for TLS encryption
+    rustls::crypto::ring::default_provider()
+        .install_default()
+        .ok();
+
     let state = Arc::new(Mutex::new(SharedState {
-        my_id: "Starting iroh...".to_string(),
+        my_id: "Starting...".to_string(),
         status: "Connecting to relay...".to_string(),
-        logs: vec!["Initializing iroh endpoint...".to_string()],
+        logs: vec!["Initializing WebSocket client...".to_string()],
         ..Default::default()
     }));
 

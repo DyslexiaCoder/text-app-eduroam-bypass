@@ -4,8 +4,10 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-anyhow = "1.0"
 eframe = "0.31"
-iroh = "1.6"
+futures-util = "0.3"
 qrcode = { version = "0.14", default-features = false }
+rand = "0.8"
+rustls = { version = "0.23", features = ["ring"] }
 tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
